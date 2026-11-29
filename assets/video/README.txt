@@ -1,0 +1,1 @@
+Place your licensed MP4 hero video in this folder (for example hero.mp4). Then update the .hero-media element in index.html to include a <video autoplay muted loop playsinline poster='assets/images/hero-placeholder.svg'><source src='assets/video/hero.mp4' type='video/mp4'></video>. Use a compressed mobile-friendly MP4 and retain the poster fallback.
