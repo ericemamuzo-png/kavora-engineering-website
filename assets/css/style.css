@@ -32,3 +32,23 @@
   position: relative;
   z-index: 2;
 }
+
+/* BRIGHTER HERO VIDEO OVERLAY */
+.hero-shade {
+  background: linear-gradient(
+    90deg,
+    rgba(5,19,32,.55) 0%,
+    rgba(5,19,32,.30) 55%,
+    rgba(5,19,32,.08) 100%
+  );
+}
+
+@media(max-width:800px) {
+  .hero-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(5,19,32,.52) 0%,
+      rgba(5,19,32,.30) 100%
+    );
+  }
+}
