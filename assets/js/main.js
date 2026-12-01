@@ -7,3 +7,32 @@ document.addEventListener("DOMContentLoaded",()=>{
   const reveal=document.querySelectorAll(".service-card,.project-card,.steps>div,.principle-grid article");
   if("IntersectionObserver" in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in-view");io.unobserve(e.target);}}),{threshold:.12});reveal.forEach(el=>{el.classList.add("reveal");io.observe(el);});}
 });
+
+/* HERO VIDEO MOBILE PLAYBACK FALLBACK */
+document.addEventListener("DOMContentLoaded", () => {
+  const video = document.getElementById("hero-video");
+  if (!video) return;
+
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+
+  const attemptPlayback = () => {
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch(() => {
+        video.controls = true;
+      });
+    }
+  };
+
+  if (video.readyState >= 2) {
+    attemptPlayback();
+  } else {
+    video.addEventListener("loadeddata", attemptPlayback, { once: true });
+  }
+
+  video.addEventListener("error", () => {
+    video.controls = true;
+  });
+});
